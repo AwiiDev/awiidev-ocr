@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.gradio/
+flagged/
+.env
+*.env
+*.pdf
+*.jpg
+*.png
+*.tif
+*.tiff
