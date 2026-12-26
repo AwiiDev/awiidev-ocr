@@ -1,10 +1,21 @@
+---
+title: Scans en texte (OCR) — AwiiDev
+emoji: 📄
+colorFrom: blue
+colorTo: gray
+sdk: gradio
+sdk_version: 6.34.0
+app_file: app.py
+pinned: false
+license: other
+short_description: Vos scans en texte modifiable, FR et AR. Gratuit.
+---
+
 # Scans en texte (OCR) — AwiiDev
 
 Courriers, factures, contrats, bons de livraison, pages de livres : déposez un scan, une photo ou un
 PDF scanné, et récupérez le texte **modifiable**, en **français, arabe ou les deux sur la même page**.
 Tout se passe sur la machine : aucun fichier n'est envoyé sur internet.
-
-> Produit commercial, code privé. Voir [LICENSE.md](LICENSE.md).
 
 ![Scans en texte](screenshots/cover.webp)
 
@@ -49,7 +60,6 @@ Les modèles (environ 40 Mo) sont téléchargés au premier lancement, puis tout
 
 | Variable | Rôle | Par défaut |
 |---|---|---|
-| `AWIIDEV_EDITION` | `complete` = sans la limite de la démo | démo : 5 pages par lecture |
 | `AWIIDEV_THREADS` | nombre de cœurs du processeur utilisés | tous |
 
 ## Captures
@@ -64,10 +74,17 @@ Les modèles (environ 40 Mo) sont téléchargés au premier lancement, puis tout
 
 Les documents des captures sont fictifs.
 
+## Outil 100 % gratuit — non revendable
+
+Vous pouvez l'utiliser librement, à titre personnel ou professionnel.
+Il est interdit de le revendre, ou de le proposer payant sous un autre nom. Voir [LICENSE.md](LICENSE.md).
+
 ## Licences
 
 RapidOCR et modèles PP-OCR de PaddleOCR (Apache 2.0), ONNX Runtime (MIT), OpenCV (Apache 2.0),
 pypdfium2 (BSD-3 / Apache 2.0), python-docx (MIT), python-bidi (LGPL 3.0), Gradio (Apache 2.0).
 Textes complets dans [LICENSES](LICENSES/).
 
-AwiiDev — [awiidev.site](https://awiidev.site) · [Facebook](https://facebook.com/awiidev) · WhatsApp +213 660 90 51 35
+## Contact
+
+[awiidev.site](https://awiidev.site) · [Facebook](https://facebook.com/awiidev) · [GitHub](https://github.com/AwiiDev) · WhatsApp +213 660 90 51 35

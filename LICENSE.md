@@ -1,21 +1,22 @@
-# Licence — Scans en texte (OCR)
+# Licence AwiiDev — Scans en texte (OCR)
 
-© 2026 AwiiDev — 3, rue du Djurdjura, Ben Aknoun, Alger, Algérie. Tous droits réservés.
+© 2026 AwiiDev. Cette licence couvre la couche AwiiDev : le code écrit par AwiiDev, l'interface, le thème, les textes et le fichier `awiidev_kit.py`.
 
-Ce logiciel est un produit commercial d'AwiiDev. Le code source n'est pas public.
+1. **Usage libre et gratuit.** Vous pouvez utiliser l'outil pour vos scans et documents, à titre personnel ou professionnel.
+2. **Revente interdite.** Il est interdit de vendre l'outil, de le louer, ou de le proposer payant, y compris sous un autre nom ou un autre logo.
+3. **Pas de rebrand.** Il est interdit de retirer ou de remplacer le nom AwiiDev et les mentions « gratuit / non revendable ».
 
-1. **Utilisation.** Seul un client ayant acheté une licence auprès d'AwiiDev peut installer et
-   utiliser ce logiciel, dans les conditions de son devis (nombre de postes ou de serveurs, durée).
-2. **Interdictions.** Sans accord écrit d'AwiiDev, il est interdit de copier, revendre, louer,
-   redistribuer ou publier ce logiciel ou son code, ou de le proposer sous un autre nom.
-3. **Composants open source.** Le logiciel utilise des projets open source dont les licences
-   (Apache 2.0, MIT, BSD-3, LGPL 3.0 pour python-bidi) sont jointes dans le dossier `LICENSES`.
-   Ces licences s'appliquent à ces composants et restent valables ; la présente licence couvre
-   le code écrit par AwiiDev.
-4. **Modèles.** Les modèles PP-OCR (PaddleOCR, Apache 2.0) sont téléchargés au premier lancement
-   et gardent leur propre licence.
-5. **Garantie.** Le logiciel est livré tel quel. Une lecture automatique peut contenir des
-   erreurs : relisez le texte, en particulier les lignes surlignées « à vérifier », avant toute
-   utilisation officielle.
+Les projets open source sur lesquels l'outil est construit gardent leur propre licence. Voir le dossier [LICENSES](LICENSES/README.md) :
 
-Contact : [awiidev.site](https://awiidev.site) · WhatsApp +213 660 90 51 35
+- RapidOCR, les modèles PP-OCR (PaddleOCR) et OpenCV : Apache 2.0 ;
+- ONNX Runtime, python-docx et pyclipper : MIT ;
+- pypdfium2, lxml et Shapely : BSD 3-Clause ;
+- Pillow : MIT-CMU ;
+- python-bidi : LGPL 3.0 ;
+- Gradio : Apache 2.0.
+
+Cette licence ne restreint pas ces parties.
+
+**Modèles.** Les modèles PP-OCR sont téléchargés au premier lancement et gardent leur licence Apache 2.0. Une lecture automatique peut contenir des erreurs : relisez le texte, en particulier les lignes surlignées « à vérifier », avant toute utilisation officielle.
+
+L'outil est fourni tel quel, sans garantie.

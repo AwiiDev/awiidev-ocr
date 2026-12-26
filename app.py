@@ -4,9 +4,9 @@ Basé sur RapidOCR (Apache 2.0) et les modèles PP-OCR de PaddleOCR (Apache 2.0)
 Arabe : les lettres viennent du modèle arabe ; les chiffres, que ce modèle lit mal,
 sont relus par le modèle multilingue dans les blancs qu'il laisse, puis remis à leur place.
 Tout se passe sur la machine : les fichiers ne sont envoyés à aucun service.
+Outil gratuit, non revendable.
 
 Variables d'environnement :
-  AWIIDEV_EDITION   "complete" = sans la limite de la démo (5 pages par lecture)
   AWIIDEV_THREADS   nombre de cœurs du processeur à utiliser (défaut : tous)
 """
 from __future__ import annotations
@@ -48,8 +48,7 @@ import awiidev_kit as kit  # noqa: E402
 # puis l'ordre de lecture est rétabli une seule fois (voir arabic_line).
 _rec.reorder_bidi_for_display = lambda texts: tuple(texts)
 
-FULL = os.environ.get("AWIIDEV_EDITION", "").lower() == "complete"
-DEMO_PAGES = 5
+SOURCE_URL = "https://github.com/AwiiDev/awiidev-ocr"
 MAX_PAGES = 300
 THREADS = int(os.environ.get("AWIIDEV_THREADS") or os.cpu_count() or 4)
 PDF_DPI = 250
@@ -405,10 +404,8 @@ def run(paths, mode_label):
         total = count_pages(paths)
     except Exception:
         raise gr.Error("Un des fichiers n'est pas une image ou un PDF lisible.")
-    limit = MAX_PAGES if FULL else DEMO_PAGES
-    if total > limit:
-        msg = f"La démo lit {DEMO_PAGES} pages à la fois." if not FULL else f"{MAX_PAGES} pages au plus par lecture."
-        raise gr.Error(f"{msg} Vos fichiers en contiennent {total}.")
+    if total > MAX_PAGES:
+        raise gr.Error(f"{MAX_PAGES} pages au plus par lecture. Vos fichiers en contiennent {total}.")
     mode = MODES[mode_label]
     t0 = time.time()
     pages, texts = [], []
@@ -452,17 +449,15 @@ with gr.Blocks(title="Scans en texte — AwiiDev") as demo:
     gr.HTML(
         elem_classes="aw-html",
         value=kit.hero(
-            "Scans et photos",
+            "Outil gratuit",
             "Vos scans, en texte modifiable.",
             "Courriers, factures, contrats, pages de livres : déposez un scan, une photo ou un PDF scanné. "
             "Le texte ressort ligne par ligne, en français, en arabe ou les deux, avec les chiffres à leur place. "
             "Les passages douteux sont surlignés pour que vous les vérifiiez.",
             "حوّل الصور والمستندات الممسوحة إلى نص قابل للتعديل، بالعربية والفرنسية، مع الأرقام في مكانها.",
-            pill="full" if FULL else "pro",
+            pill="free",
         ),
     )
-    if not FULL:
-        gr.HTML(kit.pro_notice(f"Cette démo lit {DEMO_PAGES} pages à la fois."), elem_classes="aw-html")
 
     pages = gr.State([])
     with gr.Row(equal_height=False):
@@ -481,6 +476,7 @@ with gr.Blocks(title="Scans en texte — AwiiDev") as demo:
         files = gr.File(label="Téléchargements (TXT, Word)", file_count="multiple", interactive=False, scale=3)
         again = gr.Button("Mettre à jour les fichiers avec mes corrections", scale=1)
 
+    gr.HTML(kit.free_notice(SOURCE_URL), elem_classes="aw-html")
     gr.HTML(
         elem_classes="aw-html",
         value=kit.footer(
