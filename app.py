@@ -48,7 +48,7 @@ import awiidev_kit as kit  # noqa: E402
 # puis l'ordre de lecture est rétabli une seule fois (voir arabic_line).
 _rec.reorder_bidi_for_display = lambda texts: tuple(texts)
 
-SOURCE_URL = "https://github.com/AwiiDev/awiidev-ocr"
+SOURCE_URL = "https://github.com/AwiiDev/Ocr"
 MAX_PAGES = 300
 THREADS = int(os.environ.get("AWIIDEV_THREADS") or os.cpu_count() or 4)
 PDF_DPI = 250
