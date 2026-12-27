@@ -1,5 +1,5 @@
 ---
-title: Scans en texte (OCR) — AwiiDev
+title: Scan to Text (OCR) — AwiiDev
 emoji: 📄
 colorFrom: blue
 colorTo: gray
@@ -8,82 +8,82 @@ sdk_version: 6.34.0
 app_file: app.py
 pinned: false
 license: other
-short_description: Vos scans en texte modifiable, FR et AR. Gratuit.
+short_description: Your scans to editable text, French and Arabic. Free.
 ---
 
-# Scans en texte (OCR) — AwiiDev
+# Scan to Text (OCR) — AwiiDev
 
-Courriers, factures, contrats, bons de livraison, pages de livres : déposez un scan, une photo ou un
-PDF scanné, et récupérez le texte **modifiable**, en **français, arabe ou les deux sur la même page**.
-Tout se passe sur la machine : aucun fichier n'est envoyé sur internet.
+Letters, invoices, contracts, delivery notes, book pages: drop in a scan, a photo or a scanned PDF,
+and get back **editable** text, in **French, Arabic, or both on the same page**.
+Everything runs on your machine: no file is sent to the internet.
 
-![Scans en texte](screenshots/cover.webp)
+![Scan to Text](screenshots/cover.webp)
 
-## Ce que fait l'outil
+## What it does
 
-- Lit les **images** (JPG, PNG, WebP, TIFF multipage) et les **PDF scannés**, plusieurs fichiers à la fois.
-- Montre la page avec **chaque ligne lue surlignée** ; les lignes peu sûres sont surlignées en orange
-  et listées dans « Lignes à relire ».
-- Garde la mise en page utile : rangées, **colonnes de tableau** (séparées par des tabulations, prêtes
-  à coller dans Excel), paragraphes.
-- **Arabe** : les lettres sont lues par le modèle arabe ; les **chiffres, dates et montants**, que ce
-  modèle oublie souvent, sont relus dans les blancs qu'il laisse puis remis à leur place.
-- **Arabe + français** : chaque ligne est lue dans les deux langues et la meilleure lecture est gardée.
-- Le texte reste **modifiable** ; les fichiers **TXT** et **Word** (droite à gauche pour l'arabe) sont
-  refaits avec vos corrections en un clic.
+- Reads **images** (JPG, PNG, WebP, multipage TIFF) and **scanned PDFs**, several files at once.
+- Shows the page with **every line it read highlighted**; uncertain lines are highlighted in orange
+  and listed under "Lines to check".
+- Keeps the useful layout: rows, **table columns** (separated by tabs, ready to paste
+  into Excel), paragraphs.
+- **Arabic**: letters are read by the Arabic model; **digits, dates and amounts**, which that
+  model often misses, are re-read in the gaps it leaves and put back in place.
+- **Arabic + French**: each line is read in both languages and the better reading is kept.
+- The text stays **editable**; the **TXT** and **Word** files (right-to-left for Arabic) are
+  rebuilt with your corrections in one click.
 
-## Qualité, en pratique
+## Quality in practice
 
-Sur nos pages de test (scans penchés, grain, JPEG), à 250–300 dpi :
+On our test pages (skewed scans, grain, JPEG), at 250–300 dpi:
 
-| Document | Résultat |
+| Document | Result |
 |---|---|
-| Français (lettre, tableau de prix) | texte et montants exacts |
-| Arabe en Arial, Tahoma, Simplified Arabic | lettres, dates et montants exacts, sauf de rares signes de ponctuation |
-| Document bilingue (bon de livraison) | les deux langues gardées, ligne par ligne |
-| Arabe en police calligraphique (Traditional Arabic) | lecture partielle : lignes surlignées « à vérifier » |
+| French (letter, price table) | exact text and amounts |
+| Arabic in Arial, Tahoma, Simplified Arabic | exact letters, dates and amounts, except for rare punctuation marks |
+| Bilingual document (delivery note) | both languages kept, line by line |
+| Arabic in a calligraphic font (Traditional Arabic) | partial reading: lines highlighted "to check" |
 
-Comptez 7 à 15 secondes par page sur un processeur à 8 cœurs.
+Expect 7 to 15 seconds per page on an 8-core processor.
 
 ## Installation
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # Windows  (Linux/macOS : source .venv/bin/activate)
+.venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
-python app.py                   # puis ouvrir http://127.0.0.1:7860
+python app.py                   # then open http://127.0.0.1:7860
 ```
 
-Les modèles (environ 40 Mo) sont téléchargés au premier lancement, puis tout fonctionne hors ligne.
+The models (about 40 MB) download on first launch; after that everything works offline.
 
-## Réglages (variables d'environnement)
+## Settings (environment variables)
 
-| Variable | Rôle | Par défaut |
+| Variable | Purpose | Default |
 |---|---|---|
-| `AWIIDEV_THREADS` | nombre de cœurs du processeur utilisés | tous |
+| `AWIIDEV_THREADS` | number of processor cores used | all |
 
-## Captures
+## Screenshots
 
-![Lecture d'un PDF bilingue](screenshots/01-ocr.webp)
+![Reading a bilingual PDF](screenshots/01-ocr.webp)
 
-![Texte modifiable](screenshots/02-texte.webp)
+![Editable text](screenshots/02-texte.webp)
 
-| Accueil | Mobile (arabe) |
+| Home | Mobile (Arabic) |
 |---|---|
-| ![Accueil](screenshots/03-accueil.webp) | ![Mobile](screenshots/04-mobile.webp) |
+| ![Home](screenshots/03-accueil.webp) | ![Mobile](screenshots/04-mobile.webp) |
 
-Les documents des captures sont fictifs.
+The documents in the screenshots are fictitious. The interface is in French and Arabic, following your browser language.
 
-## Outil 100 % gratuit — non revendable
+## 100% free, not for resale
 
-Vous pouvez l'utiliser librement, à titre personnel ou professionnel.
-Il est interdit de le revendre, ou de le proposer payant sous un autre nom. Voir [LICENSE.md](LICENSE.md).
+You can use it freely, for personal or professional purposes.
+You may not resell it, or offer it as a paid product under another name. See [LICENSE.md](LICENSE.md).
 
 ## Licences
 
-RapidOCR et modèles PP-OCR de PaddleOCR (Apache 2.0), ONNX Runtime (MIT), OpenCV (Apache 2.0),
+RapidOCR and PaddleOCR's PP-OCR models (Apache 2.0), ONNX Runtime (MIT), OpenCV (Apache 2.0),
 pypdfium2 (BSD-3 / Apache 2.0), python-docx (MIT), python-bidi (LGPL 3.0), Gradio (Apache 2.0).
-Textes complets dans [LICENSES](LICENSES/).
+Full texts in [LICENSES](LICENSES/).
 
 ## Contact
 
